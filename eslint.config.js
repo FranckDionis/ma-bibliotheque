@@ -79,8 +79,8 @@ export default [
     },
   },
   {
-    // Les fichiers de test tournent sous Node et Vitest.
-    files: ["**/*.test.js"],
+    // Les fichiers de test et les fonctions Vercel tournent sous Node.
+    files: ["**/*.test.js", "api/**/*.js"],
     languageOptions: {
       globals: { ...globals.node },
     },
