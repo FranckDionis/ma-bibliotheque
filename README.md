@@ -59,6 +59,18 @@ apparaître dans ce dépôt ni dans les variables du client.
 
 Sans ces variables, l'application démarre quand même, en mode local.
 
+### Éviter la mise en pause de Supabase
+
+Supabase met en pause les projets gratuits restés environ une semaine sans
+activité suffisante. Une tâche planifiée Vercel (`vercel.json`) appelle donc
+chaque matin `api/reveil-supabase.js`, qui fait une petite lecture dans chaque
+table. Elle réutilise les deux variables ci-dessus et n'agit que sur le
+déploiement de **production**.
+
+Pour vérifier : ouvrir `/api/reveil-supabase` sur le site. La réponse doit
+commencer par `{"ok":true`. Supabase ne garantit pas que cela suffise ; si le
+projet est tout de même mis en pause, il se réactive depuis son tableau de bord.
+
 ---
 
 ## Développement
